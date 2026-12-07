@@ -1,0 +1,6 @@
+{
+  "name": "Cartoon Motion Studio",
+  "description": "2D cartoon animation maker with rigged characters, layered backgrounds, timeline sequencing, and HD MP4 video export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
