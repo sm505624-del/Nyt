@@ -27,8 +27,8 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Flip
 import androidx.compose.material.icons.filled.Group
+import androidx.compose.material.icons.automirrored.filled.RotateRight
 import androidx.compose.material.icons.filled.PanTool
-import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Visibility
@@ -361,7 +361,7 @@ fun CharacterPropertiesPanel(
                 )
 
                 LabeledSlider(
-                    icon = Icons.Default.RotateRight,
+                    icon = Icons.AutoMirrored.Filled.RotateRight,
                     label = "Rotation",
                     valueText = "${selectedCharacter.rotationDeg.toInt()}°",
                     value = selectedCharacter.rotationDeg,

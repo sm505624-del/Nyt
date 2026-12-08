@@ -39,9 +39,10 @@
 
 ---
 
-## Local Build (Android Studio / CLI)
+## Local Build & GitHub Actions SDK Setup
 
-Requires **JDK 21** and **Android SDK (API 36)**:
+- **Architecture**: Native Kotlin + Jetpack Compose Android project (Gradle `9.3.1`, Android Gradle Plugin `9.1.1`, `compileSdk 36.1`, `targetSdk 36`, `minSdk 24`).
+- **GitHub Actions CI**: `.github/workflows/build-apk.yml` uses `ubuntu-latest`, **JDK 21 (Temurin)**, and **`android-actions/setup-android@v4`** with `platform-tools`, `platforms;android-35`, `build-tools;35.0.0`, `platforms;android-36`, `platforms;android-36.1`, and `build-tools;36.0.0`, sets `ANDROID_HOME` and `ANDROID_SDK_ROOT`, and accepts SDK licenses automatically.
 
 ```bash
 ./gradlew assembleDebug
