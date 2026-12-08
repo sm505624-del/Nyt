@@ -23,7 +23,14 @@ class StudioLogicUnitTest {
     @Test
     fun `libraries contain expected built-in characters and backgrounds`() {
         assertTrue(CharacterTemplate.entries.size >= 3)
-        assertTrue(BackgroundTemplate.entries.size >= 8)
+        assertTrue(BackgroundTemplate.entries.size >= 10)
+        val bgNames = BackgroundTemplate.entries.map { it.displayName }.toSet()
+        listOf(
+            "Bedroom", "Living Room", "School", "Classroom", "Street",
+            "Park", "Garden", "Office", "City", "Studio"
+        ).forEach { required ->
+            assertTrue("Missing background: $required", bgNames.contains(required))
+        }
         assertEquals(1280, ExportResolution.HD_720P.width)
         assertEquals(720, ExportResolution.HD_720P.height)
         assertEquals(1920, ExportResolution.FHD_1080P.width)

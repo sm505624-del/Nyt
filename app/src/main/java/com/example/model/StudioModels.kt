@@ -46,18 +46,25 @@ enum class BackgroundTemplate(
     val category: String,
     val previewColorHex: Long
 ) {
-    BEDROOM("bedroom", "Modern Bedroom", "Indoor", 0xFF3E4C7A),
+    BEDROOM("bedroom", "Bedroom", "Indoor", 0xFF3E4C7A),
     LIVING_ROOM("living_room", "Living Room", "Indoor", 0xFF6B4E3D),
-    CLASSROOM("classroom", "School Classroom", "Indoor", 0xFF2E5B4E),
-    CITY_STREET("city_street", "City Street", "Outdoor", 0xFF3B5C8F),
-    PARK("park", "Sunny Park", "Outdoor", 0xFF4CA66B),
-    CAFE("cafe", "Cozy Cafe", "Indoor", 0xFF7A4B3A),
-    OFFICE("office", "Modern Office", "Indoor", 0xFF445572),
-    STUDIO("studio", "Plain Studio", "Stage", 0xFF2A2F4A);
+    SCHOOL("school", "School", "Indoor", 0xFF5D6D7E),
+    CLASSROOM("classroom", "Classroom", "Indoor", 0xFF2E5B4E),
+    STREET("street", "Street", "Outdoor", 0xFF3B5C8F),
+    PARK("park", "Park", "Outdoor", 0xFF4CA66B),
+    GARDEN("garden", "Garden", "Outdoor", 0xFF57A773),
+    OFFICE("office", "Office", "Indoor", 0xFF445572),
+    CITY("city", "City", "Outdoor", 0xFF2D3A6E),
+    STUDIO("studio", "Studio", "Stage", 0xFF2A2F4A),
+    CAFE("cafe", "Cafe", "Indoor", 0xFF7A4B3A);
 
     companion object {
         fun fromId(id: String): BackgroundTemplate =
-            entries.firstOrNull { it.id == id } ?: PARK
+            entries.firstOrNull { it.id == id }
+                ?: when (id) {
+                    "city_street" -> STREET
+                    else -> PARK
+                }
     }
 }
 

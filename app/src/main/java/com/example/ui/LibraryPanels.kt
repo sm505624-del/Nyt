@@ -315,7 +315,7 @@ fun BackgroundLibraryPanel(
         }
 
         Text(
-            text = "Built-in Scene Backgrounds (8)",
+            text = "Built-in Scene Backgrounds (11)",
             style = MaterialTheme.typography.titleSmall
         )
 

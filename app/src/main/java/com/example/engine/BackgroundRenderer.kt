@@ -144,12 +144,15 @@ object BackgroundRenderer {
         when (template) {
             BackgroundTemplate.BEDROOM -> drawBedroom(canvas, w, h)
             BackgroundTemplate.LIVING_ROOM -> drawLivingRoom(canvas, w, h)
+            BackgroundTemplate.SCHOOL -> drawSchool(canvas, w, h)
             BackgroundTemplate.CLASSROOM -> drawClassroom(canvas, w, h)
-            BackgroundTemplate.CITY_STREET -> drawCityStreet(canvas, w, h)
+            BackgroundTemplate.STREET -> drawCityStreet(canvas, w, h)
             BackgroundTemplate.PARK -> drawPark(canvas, w, h)
-            BackgroundTemplate.CAFE -> drawCafe(canvas, w, h)
+            BackgroundTemplate.GARDEN -> drawGarden(canvas, w, h)
             BackgroundTemplate.OFFICE -> drawOffice(canvas, w, h)
+            BackgroundTemplate.CITY -> drawCitySkyline(canvas, w, h)
             BackgroundTemplate.STUDIO -> drawPlainStudio(canvas, w, h)
+            BackgroundTemplate.CAFE -> drawCafe(canvas, w, h)
         }
     }
 
@@ -489,5 +492,129 @@ object BackgroundRenderer {
             color = Color.argb(40, 124, 92, 255)
         }
         canvas.drawOval(RectF(w * 0.16f, h * 0.79f, w * 0.84f, h * 0.94f), spotlight)
+    }
+
+    private fun drawSchool(canvas: Canvas, w: Float, h: Float) {
+        // School hallway walls & tiled floor
+        fillRect(canvas, 0f, 0f, w, h * 0.76f, "#FFF5D6", outline = false)
+        fillRect(canvas, 0f, h * 0.48f, w, h * 0.76f, "#94A3B8", outline = false)
+        fillRect(canvas, 0f, h * 0.76f, w, h, "#CBD5E1", outline = false)
+        canvas.drawLine(0f, h * 0.76f, w, h * 0.76f, inkStroke)
+
+        // Row of colorful school lockers on left & right
+        for (i in 0..3) {
+            val lx = 0.04f + i * 0.075f
+            fillRoundRect(canvas, w * lx, h * 0.24f, w * (lx + 0.07f), h * 0.75f, w * 0.004f, "#3B82F6")
+            fillRect(canvas, w * (lx + 0.015f), h * 0.28f, w * (lx + 0.055f), h * 0.34f, "#1D4ED8")
+        }
+        for (i in 0..2) {
+            val rx = 0.73f + i * 0.078f
+            fillRoundRect(canvas, w * rx, h * 0.24f, w * (rx + 0.07f), h * 0.75f, w * 0.004f, "#3B82F6")
+            fillRect(canvas, w * (rx + 0.015f), h * 0.28f, w * (rx + 0.055f), h * 0.34f, "#1D4ED8")
+        }
+
+        // Central double school doors + "SCHOOL" banner
+        fillRoundRect(canvas, w * 0.38f, h * 0.10f, w * 0.65f, h * 0.19f, w * 0.008f, "#EF4444")
+        val bannerText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            textSize = h * 0.048f
+        }
+        canvas.drawText("HIGH SCHOOL", w * 0.42f, h * 0.165f, bannerText)
+
+        fillRoundRect(canvas, w * 0.40f, h * 0.24f, w * 0.515f, h * 0.76f, w * 0.006f, "#B45309")
+        fillRoundRect(canvas, w * 0.525f, h * 0.24f, w * 0.64f, h * 0.76f, w * 0.006f, "#B45309")
+        fillRect(canvas, w * 0.425f, h * 0.29f, w * 0.49f, h * 0.49f, "#93C5FD")
+        fillRect(canvas, w * 0.55f, h * 0.29f, w * 0.615f, h * 0.49f, "#93C5FD")
+    }
+
+    private fun drawGarden(canvas: Canvas, w: Float, h: Float) {
+        val sky = Paint().apply {
+            shader = LinearGradient(0f, 0f, 0f, h * 0.68f, Color.parseColor("#72EFDD"), Color.parseColor("#E0F2FE"), Shader.TileMode.CLAMP)
+        }
+        canvas.drawRect(0f, 0f, w, h * 0.68f, sky)
+        drawCloud(canvas, w * 0.24f, h * 0.16f, w * 0.045f)
+        drawCloud(canvas, w * 0.72f, h * 0.14f, w * 0.052f)
+
+        // Lush hedges
+        val hedgeP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#2D6A4F") }
+        for (i in 0..8) {
+            canvas.drawCircle(w * (0.06f + i * 0.115f), h * 0.61f, w * 0.085f, hedgeP)
+        }
+
+        // White picket fence
+        fillRect(canvas, 0f, h * 0.58f, w, h * 0.61f, "#FFFFFF")
+        fillRect(canvas, 0f, h * 0.67f, w, h * 0.70f, "#FFFFFF")
+        for (i in 0..14) {
+            val fx = 0.02f + i * 0.068f
+            fillRoundRect(canvas, w * fx, h * 0.52f, w * (fx + 0.032f), h * 0.74f, w * 0.006f, "#FFFFFF")
+        }
+
+        // Lawn & winding stone path
+        fillRect(canvas, 0f, h * 0.72f, w, h, "#40916C", outline = false)
+        val pathPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#E9D8A6") }
+        val gardenPath = Path().apply {
+            moveTo(w * 0.36f, h * 0.72f)
+            quadTo(w * 0.46f, h * 0.85f, w * 0.30f, h)
+            lineTo(w * 0.70f, h)
+            quadTo(w * 0.58f, h * 0.85f, w * 0.62f, h * 0.72f)
+            close()
+        }
+        canvas.drawPath(gardenPath, pathPaint)
+        canvas.drawPath(gardenPath, inkStroke)
+
+        // Blooming colorful flowers
+        val flowerColors = listOf("#FF5E8A", "#FBBF24", "#A855F7", "#FB7185", "#38BDF8")
+        val spots = listOf(0.08f, 0.16f, 0.25f, 0.76f, 0.84f, 0.92f)
+        spots.forEachIndexed { idx, fx ->
+            val fy = if (idx % 2 == 0) h * 0.81f else h * 0.88f
+            val petalPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.parseColor(flowerColors[idx % flowerColors.size])
+            }
+            val centerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#FDE047") }
+            canvas.drawCircle(w * fx - w * 0.012f, fy, w * 0.013f, petalPaint)
+            canvas.drawCircle(w * fx + w * 0.012f, fy, w * 0.013f, petalPaint)
+            canvas.drawCircle(w * fx, fy - w * 0.012f, w * 0.013f, petalPaint)
+            canvas.drawCircle(w * fx, fy + w * 0.012f, w * 0.013f, petalPaint)
+            canvas.drawCircle(w * fx, fy, w * 0.010f, centerPaint)
+        }
+    }
+
+    private fun drawCitySkyline(canvas: Canvas, w: Float, h: Float) {
+        // Golden sunset / twilight downtown skyline
+        val sky = Paint().apply {
+            shader = LinearGradient(0f, 0f, 0f, h * 0.76f, Color.parseColor("#312E81"), Color.parseColor("#F472B6"), Shader.TileMode.CLAMP)
+        }
+        canvas.drawRect(0f, 0f, w, h * 0.76f, sky)
+
+        // Glowing moon / setting sun
+        val sunP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#FDE68A") }
+        canvas.drawCircle(w * 0.78f, h * 0.22f, w * 0.06f, sunP)
+
+        // Tall downtown towers
+        val towers = listOf(
+            Triple(0.03f, 0.18f, "#1E1B4B"),
+            Triple(0.15f, 0.09f, "#312E81"),
+            Triple(0.28f, 0.24f, "#1E293B"),
+            Triple(0.41f, 0.07f, "#3730A3"),
+            Triple(0.55f, 0.16f, "#1E1B4B"),
+            Triple(0.69f, 0.21f, "#312E81"),
+            Triple(0.83f, 0.12f, "#1E293B")
+        )
+        towers.forEach { (tx, ty, hex) ->
+            fillRect(canvas, w * tx, h * ty, w * (tx + 0.14f), h * 0.76f, hex)
+            val litWin = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#FDE047") }
+            var wy = ty + 0.04f
+            while (wy < 0.70f) {
+                for (c in 0..2) {
+                    val wx = tx + 0.02f + c * 0.036f
+                    canvas.drawRect(w * wx, h * wy, w * (wx + 0.022f), h * (wy + 0.03f), litWin)
+                }
+                wy += 0.065f
+            }
+        }
+
+        // Downtown plaza terrace
+        fillRect(canvas, 0f, h * 0.76f, w, h, "#475569", outline = false)
+        fillRect(canvas, 0f, h * 0.76f, w, h * 0.80f, "#94A3B8")
     }
 }
